@@ -1,0 +1,81 @@
+{
+  "method": "deterministic lexical evidence review; see REPORT.md for thresholds and limitations",
+  "inputs": {
+    "before": {
+      "path": "outputs/repair_notes.json",
+      "sha256": "a6b398982ef95b500a542b0908e0de4641eec5b9788ec70fcf0b758a56db6360",
+      "notes": 30
+    },
+    "after": {
+      "path": "outputs/grounded_notes.json",
+      "sha256": "76cea453797d0754a6d7b281c0df811d8f7c7321fcbac4a86f5c9c3a66c95579",
+      "notes": 30
+    },
+    "corpus_sha256": {
+      "DOC-01.txt": "9fa0e63bbe34634860b46e9abeb6eabd5adc11300c0148e68cb16305e3efabcf",
+      "DOC-02.txt": "37b83a10a80908148150347676960907dd75a1fcefd84e1f97999e0df4cb639b",
+      "DOC-03.txt": "30f613c1a3c9ad27815b1efc1a351660207f110b5fc97b0a141eab6440a111e1",
+      "DOC-04.txt": "772e8cde39768c663d304f3ac2647e21c8e1638583e16f80fd3a2991b2b905bf",
+      "DOC-05.txt": "b37fd19230aaba65b6ce6ae7114ed391d99b67365d85b03fcae2d51ac41f154e",
+      "DOC-06.txt": "57b3d86b77589f735be6ff575fab1b3e789a3a806e77b7de6a193178fcc32278",
+      "DOC-07.txt": "d2bb1d1030103ed9d742767c4fb326b940b31a072be830d49a8ef2992b228f08",
+      "DOC-08.txt": "b01d1cecac2d92ffd9e74844bf3fd83192994f5b7edff5846406283099488059",
+      "DOC-09.txt": "bd7302b42fab2ee282aae5c0ce9a3e56a7156e31b8c494d33d2c6ae970a588ea",
+      "DOC-10.txt": "8e0c10121ce5eef83ef4d8f7e0df46786a7193a271d3cd996d22ab5c3c7174c2",
+      "DOC-11.txt": "fc0bb5b1b972271e287140dd0abcd96a8d0b01df496eb8be9451d83444d42eee",
+      "DOC-12.txt": "cce8674c9f1a7537026a34e8c7b69c80c77f45849e17408aca9377a369c54dcd",
+      "DOC-13.txt": "4c51ac1aa870eb4c8937e649ece6d0a7cd42c05e996a2651da832af735ba5292",
+      "DOC-14.txt": "3e56740d9b6fdcfc0f579ba17933889676d956509279da0e4a490f820410c12f",
+      "DOC-15.txt": "990daf0dddb36a75754f1b28bbceae91034519bed16526b56dcb256de9be1a8e",
+      "DOC-16.txt": "45b817db2005bd087198f2f1b109a20ee1a2667f22548bd9863c5fa6caec324f",
+      "DOC-17.txt": "04ea6d0c9908d26904f664f686f8c7306513b4a9407075dfe3abee05a16c1f92",
+      "DOC-18.txt": "b4b2eed8e89825f0ec7f68cf7fe396ac4c4b1221431ec86e899f022b852d83ce",
+      "DOC-19.txt": "ef2ea5b28c2a8ee3605d76c9488f3520dbb743d4bc5d7dbca218962ef9841400",
+      "DOC-20.txt": "38fa2cacb8af90641e90ef672eb61eafd3ef25287444ea3af8bef7fc5f69808c",
+      "DOC-21.txt": "9c4392a7a132374963d13d2574e2db58cf55020f36e52d18ba0ba78b4857a9cc",
+      "DOC-22.txt": "9f2643634504c3af6a7b84a1cc9c0f69b68a9b280d5f7d88653228261ca52fa5"
+    }
+  },
+  "before": {
+    "total_claims": 187,
+    "supported": 0,
+    "partially_supported": 0,
+    "unsupported": 187,
+    "contradicted": 0,
+    "hallucination_count": 187,
+    "hallucination_rate": 1.0,
+    "potential_hallucination_count": 187,
+    "potential_hallucination_rate": 1.0,
+    "severity_weighted_rate": 1.0,
+    "validation": {
+      "notes": 30,
+      "invalid_shape": 0,
+      "missing_citations": 0,
+      "invalid_citations": 0
+    }
+  },
+  "after": {
+    "total_claims": 182,
+    "supported": 67,
+    "partially_supported": 55,
+    "unsupported": 60,
+    "contradicted": 0,
+    "hallucination_count": 60,
+    "hallucination_rate": 0.3297,
+    "potential_hallucination_count": 115,
+    "potential_hallucination_rate": 0.6319,
+    "severity_weighted_rate": 0.4808,
+    "validation": {
+      "notes": 30,
+      "invalid_shape": 0,
+      "missing_citations": 0,
+      "invalid_citations": 0
+    }
+  },
+  "improvement": {
+    "absolute_hallucination_rate_reduction": 0.6703,
+    "absolute_potential_hallucination_rate_reduction": 0.3681,
+    "relative_hallucination_rate_reduction": 0.6703
+  },
+  "claim_count": 369
+}

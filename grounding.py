@@ -1,111 +1,256 @@
-import json
+
 import os
-from pathlib import Path
-from typing import List
+import json
+import pathlib
 import numpy as np
 from dotenv import load_dotenv
-from openai import OpenAI
 from pydantic import BaseModel, Field, ValidationError
+from schema_gen import get_client
 
 load_dotenv()
-client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
-EMBED_MODEL = os.getenv("OPENAI_EMBED_MODEL", "text-embedding-3-small")
 
-class GroundedChange(BaseModel):
-    text: str = Field(min_length=12)
-    citation_ids: List[str] = Field(min_length=1)
+
+class GroundedClaim(BaseModel):
+    text: str = Field(min_length=10)
+    citation_ids: list[str] = Field(min_length=1)
+
 
 class GroundedNote(BaseModel):
-    title: str = Field(min_length=5, max_length=100)
-    summary: str = Field(min_length=30, max_length=500)
-    changes: List[GroundedChange] = Field(min_length=3, max_length=8)
+    title: str
+    summary: str
+    changes: list[GroundedClaim] = Field(min_length=3, max_length=5)
+
 
 def chunk_corpus(folder="corpus", size=600):
     chunks = {}
-    for path in sorted(Path(folder).glob("*.txt")):
-        text = path.read_text(encoding="utf-8")
-        for start in range(0, len(text), size):
-            chunks[f"{path.stem}#{start // size}"] = text[start:start + size]
+
+    for path in sorted(pathlib.Path(folder).glob("*.txt")):
+        content = path.read_text(encoding="utf-8")
+
+        for i in range(0, len(content), size):
+            chunks[f"{path.stem}#{i // size}"] = content[i:i + size]
+
     if len(chunks) < 20:
-        raise ValueError(f"Expected at least 20 corpus chunks; found {len(chunks)}")
+        raise ValueError(f"Expected at least 20 chunks, found {len(chunks)}")
+
     return chunks
+
 
 CHUNKS = chunk_corpus()
 IDS = list(CHUNKS)
+MATRIX = None
+
 
 def embed(texts):
-    response = client.embeddings.create(model=EMBED_MODEL, input=texts)
-    return np.asarray([item.embedding for item in response.data], dtype=np.float32)
+    response = get_client().embeddings.create(
+        model="text-embedding-3-small",
+        input=texts
+    )
+    return np.array([x.embedding for x in response.data])
 
-MATRIX = embed(list(CHUNKS.values()))
-MATRIX_NORMS = np.linalg.norm(MATRIX, axis=1)
+
+def initialize():
+    global MATRIX
+    MATRIX = embed(list(CHUNKS.values()))
+
 
 def retrieve(query, k=4):
-    vector = embed([query])[0]
-    scores = MATRIX @ vector / (MATRIX_NORMS * np.linalg.norm(vector) + 1e-12)
-    indexes = scores.argsort()[-k:][::-1]
-    return [(IDS[i], CHUNKS[IDS[i]], float(scores[i])) for i in indexes]
+    if MATRIX is None:
+        initialize()
 
-def verify_citations(citation_ids):
-    return [item for item in citation_ids if item not in CHUNKS]
+    query_vector = embed([query])[0]
+
+    scores = (
+        MATRIX @ query_vector
+    ) / (
+        np.linalg.norm(MATRIX, axis=1)
+        * np.linalg.norm(query_vector)
+        + 1e-12
+    )
+
+    indices = scores.argsort()[-k:][::-1]
+
+    return [
+        (IDS[i], CHUNKS[IDS[i]], float(scores[i]))
+        for i in indices
+    ]
+
+
+def verify_citations(citations):
+    return [c for c in citations if c not in CHUNKS]
+
+
 
 def generate_grounded_note(query, hits):
-    evidence = "\n\n".join(f"CITATION ID: {cid}\nSOURCE TEXT: {txt}" for cid, txt, _score in hits)
-    allowed = {cid for cid, _txt, _score in hits}
+    def unpack_hit(hit):
+        if isinstance(hit, dict):
+            return hit["id"], hit["text"]
+
+        # Expected tuple format: (chunk_id, chunk_text, score)
+        if isinstance(hit, (tuple, list)):
+            if len(hit) >= 2:
+                return str(hit[0]), str(hit[1])
+
+        raise ValueError(f"Unexpected retrieval result format: {hit!r}")
+
+    unpacked_hits = [unpack_hit(hit) for hit in hits]
+
+    evidence = "\n\n".join(
+        f"CITATION ID: {citation_id}\nCONTENT: {content}"
+        for citation_id, content in unpacked_hits
+    )
+
+    allowed_ids = {citation_id for citation_id, _ in unpacked_hits}
+
     messages = [
-        {"role": "system", "content": "Return JSON only with title, summary, and at least 3 changes. Each change has text and citation_ids. Use only IDs in supplied evidence; do not add facts absent from evidence."},
-        {"role": "user", "content": f"REQUEST:\n{query}\n\nRETRIEVED EVIDENCE:\n{evidence}"},
+        {
+            "role": "system",
+            "content": (
+                "You are a precise evidence-grounded assistant. "
+                "Return only valid JSON matching the GroundedNote schema. "
+                "Include a title, summary, and at least 3 changes. "
+                "Each change must contain text and citation_ids. "
+                "Use only citation IDs provided in the evidence. "
+                "Never invent facts or citations."
+            ),
+        },
+        {
+            "role": "user",
+            "content": (
+                f"QUESTION:\n{query}\n\n"
+                f"RETRIEVED EVIDENCE:\n{evidence}\n\n"
+                "Generate at least 3 evidence-supported changes."
+            ),
+        },
     ]
-    last_error = "unknown"
-    for _attempt in range(1, 4):
-        raw = client.chat.completions.create(model=MODEL, temperature=0.1, response_format={"type": "json_object"}, messages=messages).choices[0].message.content or "{}"
+
+    last_error = None
+
+    for attempt in range(1, 4):
+        response = get_client().chat.completions.create(
+            model=MODEL,
+            messages=messages,
+            temperature=0.1,
+            response_format={"type": "json_object"},
+        )
+
+        raw = response.choices[0].message.content
+
         try:
             note = GroundedNote.model_validate_json(raw)
+
             for change in note.changes:
-                invalid = verify_citations(change.citation_ids)
-                if invalid:
-                    raise ValueError(f"Unknown citation IDs: {invalid}")
-                missing = [x for x in change.citation_ids if x not in allowed]
-                if missing:
-                    raise ValueError(f"Citations not in this query's retrieved set: {missing}")
+                if not change.citation_ids:
+                    raise ValueError("A change has no citation IDs.")
+
+                for citation_id in change.citation_ids:
+                    if citation_id not in allowed_ids:
+                        raise ValueError(
+                            f"Invented or unretrieved citation: {citation_id}"
+                        )
+
             return note
+
         except (ValidationError, ValueError) as exc:
             last_error = str(exc)
-            messages.extend([
-                {"role": "assistant", "content": raw},
-                {"role": "user", "content": f"Repair the complete JSON. Exact validation feedback: {last_error}. Provide at least three changes and cite only IDs in the evidence."},
-            ])
-    raise RuntimeError(f"Grounded note failed after 3 attempts: {last_error}")
 
-if __name__ == "__main__":
-    Path("outputs").mkdir(exist_ok=True)
-    Path("traces").mkdir(exist_ok=True)
+            messages.append({"role": "assistant", "content": raw})
+            messages.append({
+                "role": "user",
+                "content": (
+                    "Your previous response failed validation. "
+                    "Correct the complete JSON response. "
+                    f"Exact validation error:\n{last_error}\n"
+                    "Return at least 3 changes and use only supplied citations."
+                ),
+            })
+
+    raise RuntimeError(
+        f"Grounded note failed after 3 attempts. Last error: {last_error}"
+    )
+
+
+def main():
+    pathlib.Path("outputs").mkdir(exist_ok=True)
+    pathlib.Path("traces").mkdir(exist_ok=True)
+
     queries = [
-        "How are user roles and workspace permissions managed?",
-        "What is the password and session security policy?",
-        "How are invoices and billing deadlines handled?",
-        "How are stock adjustments recorded and audited?",
-        "What is the audit log retention period?",
+        "How are user roles managed?",
+        "What is the password policy?",
+        "How are invoices handled?",
+        "How are stock adjustments recorded?",
+        "How long are audit logs retained?"
     ]
-    retrieval = []
+
+    evidence = []
+
     for query in queries:
         hits = retrieve(query)
-        retrieval.append({"query": query, "hits": [{"id": cid, "text": txt, "score": score} for cid, txt, score in hits]})
-    Path("outputs/retrieval_evidence.json").write_text(json.dumps(retrieval, indent=2), encoding="utf-8")
+
+        evidence.append({
+            "query": query,
+            "retrieved": [
+                {"id": i, "text": t, "score": s}
+                for i, t, s in hits
+            ]
+        })
+
+    pathlib.Path("outputs/retrieval_evidence.json").write_text(
+        json.dumps(evidence, indent=2),
+        encoding="utf-8"
+    )
+
+    # Demonstrate hard rejection of an invented citation.
     invented = "MADE-UP#0"
     rejected = verify_citations([invented])
-    if not rejected:
-        raise AssertionError("Invented citation was not rejected")
-    Path("outputs/invented_citation_rejection.json").write_text(json.dumps({"invented": invented, "rejected": rejected, "hard_failure": True}, indent=2), encoding="utf-8")
-    notes, trace = [], []
-    for index in range(30):
-        query = queries[index % len(queries)]
+
+    pathlib.Path("outputs/invented_citation_rejection.json").write_text(
+        json.dumps({
+            "invented_citation": invented,
+            "rejected": rejected,
+            "valid": len(rejected) == 0
+        }, indent=2),
+        encoding="utf-8"
+    )
+
+    # Generate 30 grounded notes, each with at least 3 claims.
+    notes = []
+    traces = []
+
+    for i in range(30):
+        query = (
+            f"Create a release note about inventory SaaS "
+            f"feature {i + 1}, using only the supplied evidence."
+        )
+
         hits = retrieve(query)
         note = generate_grounded_note(query, hits)
-        notes.append({"query": query, **note.model_dump()})
-        trace.append({"sample": index+1, "query": query, "retrieved_ids": [cid for cid, _txt, _score in hits], "accepted_note": note.model_dump(), "citation_validation": "passed"})
-        print(f"Grounded note {index+1}/30 completed")
-    Path("outputs/grounded_notes.json").write_text(json.dumps(notes, indent=2), encoding="utf-8")
-    Path("traces/grounding_trace.json").write_text(json.dumps(trace, indent=2), encoding="utf-8")
+
+        notes.append(note.model_dump())
+
+        traces.append({
+            "sample": i + 1,
+            "query": query,
+            "retrieved_ids": [h[0] for h in hits],
+            "accepted_note": note.model_dump(),
+            "citation_check": "passed"
+        })
+
+        pathlib.Path("outputs/grounded_notes.json").write_text(
+            json.dumps(notes, indent=2),
+            encoding="utf-8"
+        )
+
+        pathlib.Path("traces/grounding_trace.json").write_text(
+            json.dumps(traces, indent=2),
+            encoding="utf-8"
+        )
+
+        print(f"Grounded note {i + 1}/30 completed")
+
     print("Grounding completed. All citations passed validation.")
+
+
+if __name__ == "__main__":
+    main()

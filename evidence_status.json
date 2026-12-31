@@ -5,5 +5,15 @@
   "grounding": {"reported_grounded_notes": 30, "reported_citation_validation": "all_passed", "status": "reported_pass"},
   "code_generation": {"samples": 3, "passed": 3, "failed": 0, "tests_per_sample": 1, "status": "reported_pass"},
   "docker": {"pytest_version": "8.3.5", "network_disabled_version_check": true, "status": "reported_pass"},
-  "hallucination_measurement": {"claims_exported": 101, "labels_completed": false, "before_after_delta_available": false, "status": "pending_manual_evidence_review"}
+  "hallucination_measurement": {
+    "claims_reviewed": 369,
+    "before_claims": 187,
+    "after_claims": 182,
+    "before_hallucination_rate": 1.0,
+    "after_hallucination_rate": 0.3297,
+    "after_potential_hallucination_rate_including_partial": 0.6319,
+    "before_after_delta_available": true,
+    "method": "deterministic lexical evidence-review heuristic; not human-verified",
+    "status": "completed_with_documented_limitations"
+  }
 }

@@ -1,0 +1,812 @@
+[
+  {
+    "title": "Release Note for Inventory SaaS Feature 1",
+    "summary": "This release introduces enhanced inventory management capabilities, including secure stock adjustments, purchase request approvals, and comprehensive audit logging.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user. Each adjustment creates an immutable ledger entry that includes a timestamp and the actor responsible for the change.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Purchase requests that exceed a configured threshold will now require approval from a workspace administrator, ensuring better control over inventory expenditures.",
+        "citation_ids": [
+          "DOC-21#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action, resource identifier, and timestamp for all inventory-related activities. These logs will be retained for 365 days to ensure compliance and traceability.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Notes for Inventory SaaS Feature 2",
+    "summary": "The latest update to the Inventory SaaS feature introduces enhanced tracking and auditing capabilities, ensuring better management of stock adjustments and purchase requests.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, creating an immutable ledger entry that includes a timestamp and the actor's identity.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events have been enhanced to record the actor, action, resource identifier, and timestamp, with workspace audit logs retained for 365 days for compliance and review.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "Purchase requests that exceed a configured threshold will now require approval from a workspace administrator, adding an additional layer of oversight to inventory management.",
+        "citation_ids": [
+          "DOC-21#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Notes for Inventory SaaS Feature 3",
+    "summary": "The latest update to the Inventory SaaS feature introduces enhanced security and auditing capabilities, ensuring that stock adjustments are properly tracked and approved.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be made by an authenticated user, enhancing accountability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Each stock adjustment creates an immutable ledger entry that includes a timestamp and the actor responsible for the change.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action, resource identifier, and timestamp, with logs retained for 365 days to ensure compliance and traceability.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 4",
+    "summary": "Feature 4 introduces enhanced inventory management capabilities, focusing on stock adjustments, audit logging, and purchase request approvals.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "All stock adjustments create an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing auditability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Purchase requests exceeding a configured threshold will now require approval from a workspace administrator, adding an additional layer of control over inventory management.",
+        "citation_ids": [
+          "DOC-21#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Notes for Inventory SaaS Feature 5",
+    "summary": "Feature 5 introduces enhanced inventory management capabilities, focusing on stock adjustments, audit logging, and purchase request approvals to improve accountability and control within the workspace.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user. Each adjustment creates an immutable ledger entry that includes a timestamp and the actor's identity.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events have been enhanced to record the actor, action taken, resource identifier, and timestamp for each event. These workspace audit logs will be retained for a period of 365 days.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "Purchase requests that exceed a configured threshold will now require approval from a workspace administrator, ensuring better oversight of inventory expenditures.",
+        "citation_ids": [
+          "DOC-21#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 6",
+    "summary": "Feature 6 introduces enhanced inventory management capabilities, including stringent stock adjustment protocols, comprehensive audit logging, and improved purchase request handling.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user. Each adjustment will create an immutable ledger entry that includes a timestamp and the actor responsible for the change.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action taken, resource identifier, and timestamp for each event. Additionally, workspace audit logs will be retained for a period of 365 days to ensure compliance and traceability.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "Purchase requests that exceed a configured threshold will now require approval from a workspace administrator, enhancing control over inventory expenditures.",
+        "citation_ids": [
+          "DOC-21#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 7",
+    "summary": "Feature 7 introduces enhanced inventory management capabilities, focusing on stock adjustments, audit logging, and purchase request approvals.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user. Each adjustment will create an immutable ledger entry that includes a timestamp and the actor's identity.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action taken, resource identifier, and timestamp for each event. Additionally, workspace audit logs will be retained for a period of 365 days.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "Purchase requests that exceed a configured threshold will now require approval from a workspace administrator before processing.",
+        "citation_ids": [
+          "DOC-21#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 8",
+    "summary": "Feature 8 introduces enhanced inventory management capabilities, including secure stock adjustments, comprehensive audit logging, and detailed usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "All stock adjustments create an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing transparency.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action taken, resource identifier, and timestamp, with workspace audit logs retained for 365 days for compliance and review purposes.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "New usage reports provide summaries of active users, project counts, and API request volume for a selected date range, allowing for better resource management.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 9",
+    "summary": "Feature 9 introduces enhanced inventory management capabilities, focusing on stock adjustments, audit logging, and usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "All stock adjustments create an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing the integrity of inventory records.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action taken, resource identifier, and timestamp, with workspace audit logs retained for 365 days to facilitate compliance and monitoring.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "New usage reports have been implemented to summarize active users, project counts, and API request volume for a selected date range, providing insights into system utilization.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 10",
+    "summary": "Feature 10 introduces enhanced inventory management capabilities, including improved stock adjustment processes, comprehensive audit logging, and detailed usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events have been enhanced to record the actor, action, resource identifier, and timestamp, with logs retained for 365 days for compliance and review purposes.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "New usage reports provide summaries of active users, project counts, and API request volume for a selected date range, allowing for better resource management and planning.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 11",
+    "summary": "Feature 11 introduces enhanced inventory management capabilities, including improved stock adjustment processes, comprehensive audit logging, and detailed usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Each stock adjustment creates an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing the integrity of inventory records.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action, resource identifier, and timestamp, with logs retained for 365 days to facilitate thorough auditing.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "New usage reports have been implemented to summarize active users, project counts, and API request volume over a selected date range, providing insights into inventory usage.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 12",
+    "summary": "Feature 12 introduces enhanced inventory management capabilities, including secure stock adjustments, comprehensive audit logging, and detailed usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "All stock adjustments create an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing the integrity of inventory records.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action taken, resource identifier, and timestamp, with workspace audit logs retained for 365 days for compliance and review purposes.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "Usage reports have been enhanced to summarize active users, project counts, and API request volume for a selected date range, providing better insights into inventory management.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 13",
+    "summary": "Feature 13 introduces enhanced inventory management capabilities, including improved stock adjustment processes, comprehensive audit logging, and detailed usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "All stock adjustments create an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing the integrity of inventory records.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action taken, resource identifier, and timestamp, with workspace audit logs retained for 365 days for compliance and review purposes.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "Usage reports have been enhanced to summarize active users, project counts, and API request volume for a selected date range, providing better insights into inventory usage.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 14",
+    "summary": "Feature 14 introduces enhanced inventory management capabilities, focusing on stock adjustments, audit logging, and usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Each stock adjustment creates an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing the integrity of inventory records.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action, resource identifier, and timestamp, with logs retained for 365 days to support compliance and review processes.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "New usage reports have been added to summarize active users, project counts, and API request volume for a selected date range, providing better insights into inventory usage.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 15",
+    "summary": "Feature 15 introduces enhanced inventory management capabilities, including improved stock adjustment processes, invoice handling, and audit logging.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user. Each adjustment will create an immutable ledger entry that includes a timestamp and the actor responsible for the change.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Invoices will be issued on the first day of each billing cycle and will be due within 15 calendar days. If invoices are overdue, users may face restrictions on creating new workspaces after receiving a reminder.",
+        "citation_ids": [
+          "DOC-03#0"
+        ]
+      },
+      {
+        "text": "Audit events will now capture the actor, action, resource identifier, and timestamp for all changes made within the inventory system. These audit logs will be retained for a period of 365 days.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "Purchase requests that exceed a configured threshold will now require approval from the workspace administrator to ensure proper oversight and control.",
+        "citation_ids": [
+          "DOC-21#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 16",
+    "summary": "Feature 16 introduces enhanced inventory management capabilities, including secure stock adjustments, comprehensive audit logging, and detailed usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Each stock adjustment creates an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing the integrity of inventory records.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action taken, resource identifier, and timestamp, with logs retained for 365 days to facilitate thorough audits.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "Usage reports have been implemented to summarize active users, project counts, and API request volume over a selected date range, providing insights into inventory system utilization.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 17",
+    "summary": "Feature 17 introduces enhanced inventory management capabilities, including improved stock adjustment processes, comprehensive audit logging, and detailed usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user. Each adjustment creates an immutable ledger entry that includes a timestamp and the actor responsible for the change.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events have been enhanced to record the actor, action taken, resource identifier, and timestamp for each event. Additionally, workspace audit logs will now be retained for a period of 365 days.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "New usage reports have been implemented to summarize active users, project counts, and API request volume for a selected date range, providing better insights into resource utilization.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 18",
+    "summary": "Feature 18 introduces enhanced inventory management capabilities, focusing on stock adjustments, audit logging, and usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Each stock adjustment creates an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing the integrity of inventory records.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action, resource identifier, and timestamp, with workspace audit logs retained for 365 days to facilitate compliance and review.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "Usage reports have been enhanced to summarize active users, project counts, and API request volume for a selected date range, providing better insights into inventory usage.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 19",
+    "summary": "Feature 19 introduces enhanced inventory management capabilities, including improved stock adjustment processes, comprehensive audit logging, and detailed usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "All audit events will now record the actor, action, resource identifier, and timestamp, with logs retained for 365 days to enhance compliance and monitoring.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "New usage reports have been implemented to summarize active users, project counts, and API request volume for a selected date range, providing better insights into resource utilization.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 20",
+    "summary": "Feature 20 introduces enhanced inventory management capabilities, focusing on stock adjustments, audit logging, and usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user. Each adjustment generates an immutable ledger entry that includes a timestamp and the actor responsible for the change.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events have been enhanced to record the actor, action taken, resource identifier, and timestamp for each event. These workspace audit logs will be retained for a period of 365 days.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "New usage reports have been implemented to summarize active users, project counts, and API request volume over a selected date range, providing better insights into inventory usage.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 21",
+    "summary": "Feature 21 introduces enhanced inventory management capabilities, focusing on stock adjustments, audit logging, and usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Each stock adjustment creates an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing the integrity of inventory records.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action taken, resource identifier, and timestamp, with workspace audit logs retained for 365 days for compliance and review purposes.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "Usage reports have been implemented to summarize active users, project counts, and API request volume for a selected date range, providing insights into inventory management activities.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 22",
+    "summary": "Feature 22 introduces enhanced inventory management capabilities, including secure stock adjustments, comprehensive audit logging, and detailed usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events have been implemented to record the actor, action, resource identifier, and timestamp for all inventory-related actions, with logs retained for 365 days.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "New usage reports provide insights into active users, project counts, and API request volume over a selected date range, aiding in resource management.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 23",
+    "summary": "Feature 23 introduces enhanced inventory management capabilities, including improved stock adjustment processes, comprehensive audit logging, and detailed usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "All audit events will now record the actor, action, resource identifier, and timestamp, with logs retained for 365 days to enhance compliance and monitoring.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "Usage reports have been enhanced to summarize active users, project counts, and API request volume for a selected date range, providing better insights into resource utilization.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 24",
+    "summary": "Feature 24 introduces enhanced inventory management capabilities, focusing on stock adjustments, audit logging, and usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user. Each adjustment generates an immutable ledger entry that includes a timestamp and the actor responsible for the change.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events have been enhanced to record the actor, action taken, resource identifier, and timestamp for each event. Additionally, workspace audit logs will now be retained for a period of 365 days.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "New usage reports have been implemented to provide summaries of active users, project counts, and API request volumes for a selected date range, aiding in better resource management.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 25",
+    "summary": "Feature 25 introduces enhanced inventory management capabilities, including secure stock adjustments, comprehensive audit logging, and detailed usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "All stock adjustments create an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing the integrity of inventory records.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action, resource identifier, and timestamp, with workspace audit logs retained for 365 days to facilitate compliance and monitoring.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "Usage reports have been enhanced to summarize active users, project counts, and API request volume for a selected date range, providing better insights into inventory usage.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 26",
+    "summary": "Feature 26 introduces enhanced inventory management capabilities, including secure stock adjustments, comprehensive audit logging, and detailed usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "All stock adjustments create an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing the integrity of inventory records.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action, resource identifier, and timestamp, with workspace audit logs retained for 365 days to facilitate compliance and monitoring.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "New usage reports have been added to summarize active users, project counts, and API request volume for a selected date range, providing better insights into inventory usage.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 27",
+    "summary": "Feature 27 introduces enhanced inventory management capabilities, focusing on stock adjustments, audit logging, and usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Each stock adjustment creates an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing the integrity of inventory records.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action taken, resource identifier, and timestamp, with workspace audit logs retained for 365 days for compliance and review purposes.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "New usage reports have been implemented to summarize active users, project counts, and API request volume over a selected date range, providing better insights into inventory usage.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 28",
+    "summary": "Feature 28 introduces enhanced inventory management capabilities, including secure stock adjustments and comprehensive audit logging.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Each stock adjustment creates an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing the integrity of inventory records.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events for inventory changes will now record the actor, action taken, resource identifier, and timestamp, with logs retained for 365 days for compliance and review purposes.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 29",
+    "summary": "Feature 29 introduces enhanced inventory management capabilities, including secure stock adjustments, comprehensive audit logging, and detailed usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "All stock adjustments create an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing transparency.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action, resource identifier, and timestamp, with workspace audit logs retained for 365 days for compliance and review purposes.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "Usage reports have been enhanced to summarize active users, project counts, and API request volume for a selected date range, providing better insights into inventory usage.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Release Note for Inventory SaaS Feature 30",
+    "summary": "Feature 30 introduces enhanced inventory management capabilities, including improved stock adjustment processes, comprehensive audit logging, and detailed usage reporting.",
+    "changes": [
+      {
+        "text": "Stock adjustments now require a reason and must be performed by an authenticated user, ensuring accountability and traceability.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "All stock adjustments create an immutable ledger entry that includes a timestamp and the actor responsible for the change, enhancing the integrity of inventory records.",
+        "citation_ids": [
+          "DOC-04#0"
+        ]
+      },
+      {
+        "text": "Audit events will now record the actor, action taken, resource identifier, and timestamp, with logs retained for 365 days to facilitate thorough auditing.",
+        "citation_ids": [
+          "DOC-05#0"
+        ]
+      },
+      {
+        "text": "New usage reports will summarize active users, project counts, and API request volume for a selected date range, providing insights into inventory usage patterns.",
+        "citation_ids": [
+          "DOC-22#0"
+        ]
+      }
+    ]
+  }
+]
